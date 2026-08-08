@@ -77,15 +77,22 @@
   function initSidebar() {
     const btn = $(".menu-btn");
     const sidebar = $(".sidebar");
+    const backdrop = $("#sidebar-backdrop");
     if (!btn || !sidebar) return;
-    btn.addEventListener("click", () => sidebar.classList.toggle("open"));
+    const setOpen = (open) => {
+      sidebar.classList.toggle("open", open);
+      document.body.classList.toggle("no-scroll", open);
+      if (backdrop) backdrop.classList.toggle("show", open);
+    };
+    btn.addEventListener("click", () => setOpen(!sidebar.classList.contains("open")));
+    if (backdrop) backdrop.addEventListener("click", () => setOpen(false));
     document.addEventListener("click", (e) => {
       if (
         sidebar.classList.contains("open") &&
         !sidebar.contains(e.target) &&
         !btn.contains(e.target)
       ) {
-        sidebar.classList.remove("open");
+        setOpen(false);
       }
     });
   }
