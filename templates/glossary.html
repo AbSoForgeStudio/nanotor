@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Cybersecurity Glossary - NanoTor Lab{% endblock %}
+{% block content %}
+
+<div class="page-title">
+  <h1>Cybersecurity <span class="accent">Glossary</span></h1>
+  <p>{{ terms|length }} essential terms every security professional should know. Search by keyword or category.</p>
+</div>
+
+<div class="glossary-search">
+  <input type="text" id="glossary-search" placeholder="Search terms... e.g. phishing, hashing, XSS" autocomplete="off">
+</div>
+
+<div id="glossary-list">
+  {% for t in terms %}
+  <div class="card term-item" data-search="{{ t.term }} {{ t.definition }} {{ t.category }}">
+    <h4>{{ t.term }} <span class="tag">{{ t.category }}</span></h4>
+    <p>{{ t.definition }}</p>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="card no-results" id="glossary-empty" style="display:none">
+  📭 No terms found. Try a different keyword.
+</div>
+
+{% endblock %}

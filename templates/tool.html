@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}{{ tool.name }} - NanoTor Lab{% endblock %}
+{% block content %}
+
+<div class="tool-layout">
+  <!-- Form panel -->
+  <div>
+    <div class="tool-head">
+      <div class="tool-icon">{{ tool.icon }}</div>
+      <div>
+        <h1>{{ tool.name }}</h1>
+        <span class="cat-pill">{{ tool.category }}</span>
+      </div>
+    </div>
+    <p class="tool-desc">{{ tool.desc }}</p>
+
+    <div class="card">
+      <form method="post" action="{% url 'tool_page' tool_id=tool.id %}"
+            enctype="multipart/form-data" id="tool-form">
+        {% csrf_token %}
+        {% for inp in tool.inputs %}
+        <div class="form-group">
+          {% if inp.type == "checkbox" %}
+          <label class="form-check">
+            <input type="checkbox" name="{{ inp.name }}" {% if inp.default %}checked{% endif %}>
+            <span>{{ inp.label }}</span>
+          </label>
+          {% elif inp.type == "select" %}
+          <label>{{ inp.label }}</label>
+          <select class="form-select" name="{{ inp.name }}">
+            {% for opt in inp.options %}
+            <option value="{{ opt.value }}" {% if opt.value == inp.default %}selected{% endif %}>{{ opt.label }}</option>
+            {% endfor %}
+          </select>
+          {% elif inp.type == "textarea" %}
+          <label>{{ inp.label }}</label>
+          <textarea class="form-textarea" name="{{ inp.name }}" placeholder="{{ inp.placeholder|default:'' }}"></textarea>
+          {% elif inp.type == "file" %}
+          <label>{{ inp.label }}</label>
+          <div class="file-drop" data-file-drop>
+            <span class="f-icon">📁</span>Click to choose a file or drag it here
+            <input type="file" name="{{ inp.name }}" accept="{{ inp.accept|default:'' }}">
+            <div class="file-name"></div>
+          </div>
+          {% else %}
+          <label>{{ inp.label }}</label>
+          <input class="form-input"
+                 type="{% if inp.type == 'password' %}password{% elif inp.type == 'number' %}number{% else %}text{% endif %}"
+                 name="{{ inp.name }}"
+                 value="{{ inp.default|default:'' }}"
+                 placeholder="{{ inp.placeholder|default:'' }}"
+                 {% if inp.min is not None %}min="{{ inp.min }}"{% endif %}
+                 {% if inp.max is not None %}max="{{ inp.max }}"{% endif %}>
+          {% endif %}
+        </div>
+        {% endfor %}
+        {% if tool.inputs|length == 0 %}
+        <div class="hint-box">This tool needs no input. Just click <b>Run</b>.</div>
+        {% endif %}
+        <button class="btn btn-primary btn-block" type="submit" style="margin-top:18px">
+          ▶ Run Tool
+        </button>
+      </form>
+      <div class="hint-box" style="margin-top:14px">
+        ⚠️ <b>Authorized use only.</b> Only run network/scanning tools against systems you own or have written permission to test.
+      </div>
+    </div>
+  </div>
+
+  <!-- Output panel -->
+  <div>
+    <div class="terminal" id="tool-terminal">
+      <div class="term-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="term-title">nanotor@local:~/tools/{{ tool.id }}</span>
+        <div class="term-actions">
+          <button class="copy-btn" data-copy-output>Copy output</button>
+        </div>
+      </div>
+      <div class="term-body" id="tool-output">
+        {% if result %}
+          {% if result.error %}
+          <div class="t-msg err"><b>⚠ Error:</b> {{ result.error }}</div>
+          {% else %}
+            {% if result.title %}<div class="t-title">{{ result.title }}</div>{% endif %}
+            {% for row in result.rows %}
+              {% if row.t == "title" %}
+              <div class="t-title">{{ row.v }}</div>
+              {% elif row.t == "head" %}
+              <div class="t-head">{{ row.v }}</div>
+              {% elif row.t == "kv" %}
+              <div class="t-kv"><span class="k">{{ row.k }}</span><span class="v">{{ row.v|linebreaksbr }}</span></div>
+              {% elif row.t == "msg" %}
+              <div class="t-msg {{ row.s|default:'info' }}">{{ row.v }}</div>
+              {% elif row.t == "table" %}
+              <table class="t-table"><thead><tr>
+                {% for h in row.headers %}<th>{{ h }}</th>{% endfor %}
+              </tr></thead><tbody>
+                {% for r in row.rows %}
+                <tr>{% for c in r %}<td>{{ c|linebreaksbr }}</td>{% endfor %}</tr>
+                {% endfor %}
+              </tbody></table>
+              {% elif row.t == "raw" %}
+              <div class="t-raw" data-raw-text>{{ row.v }}</div>
+              <button class="copy-btn" data-copy>Copy</button>
+              {% elif row.t == "map" %}
+              <div class="live-map" data-lat="{{ row.lat }}" data-lon="{{ row.lon }}"
+                   data-label="{{ row.label }}" data-zoom="{{ row.zoom }}"></div>
+              {% endif %}
+            {% endfor %}
+          <div class="term-prompt">nanotor:~$ _</div>
+          {% endif %}
+        {% else %}
+        <div class="t-msg info">Ready. Configure the inputs and hit <b>▶ Run Tool</b> to see results here.</div>
+        <div class="term-prompt">nanotor:~$ _</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const copyBtn = document.querySelector("[data-copy-output]");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        const out = document.getElementById("tool-output");
+        const txt = out.innerText.replace(/nanotor:\~\$_?/g, "").trim();
+        const old = copyBtn.textContent;
+        if (navigator.clipboard) navigator.clipboard.writeText(txt);
+        copyBtn.textContent = "✓ Copied";
+        setTimeout(function () { copyBtn.textContent = old; }, 1400);
+      });
+    }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title }} - Cyber Academy{% endblock %}
+{% block content %}
+
+<article class="lesson-article">
+  <div class="breadcrumb">
+    <a href="{% url 'learn_page' %}">Academy</a> ▸
+    <a href="{% url 'module_page' module_id=module.id %}">{{ module.title }}</a> ▸
+    {{ lesson.title }}
+  </div>
+
+  <h1>{{ lesson.title }}</h1>
+  <p style="color:var(--text-dim);margin-bottom:22px">{{ lesson.summary }}</p>
+
+  {% for section in lesson.sections %}
+  <div class="lesson-section">
+    <h2>{{ section.heading }}</h2>
+    <p>{{ section.body|safe }}</p>
+  </div>
+  {% endfor %}
+
+  <div class="key-points">
+    <h3>🔑 Key Points</h3>
+    <ul>
+      {% for kp in lesson.key_points %}<li>{{ kp }}</li>{% endfor %}
+    </ul>
+  </div>
+
+  <h2 style="font-size:19px;font-weight:800;margin:24px 0 4px">📝 Quick Quiz</h2>
+  <p style="color:var(--text-dim);font-size:13.5px;margin-bottom:8px">Score 60% or higher to complete this lesson.</p>
+  {{ lesson.quiz|json_script:"lesson-quiz" }}
+  <div id="quiz-app" data-lesson="{{ lesson.id }}"></div>
+
+  <div class="lesson-nav">
+    {% if prev %}
+    <a class="btn btn-ghost btn-sm" href="{% url 'lesson_page' module_id=module.id lesson_id=prev.id %}">← {{ prev.title }}</a>
+    {% else %}
+    <span></span>
+    {% endif %}
+    {% if next %}
+    <a class="btn btn-primary btn-sm" href="{% url 'lesson_page' module_id=module.id lesson_id=next.id %}">Next: {{ next.title }} →</a>
+    {% else %}
+    <a class="btn btn-primary btn-sm" href="{% url 'ctf_page' %}">Finish module → Try CTF 🏁</a>
+    {% endif %}
+  </div>
+</article>
+
+{% endblock %}

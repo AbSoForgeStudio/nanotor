@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}About - NanoTor Lab{% endblock %}
+{% block content %}
+
+<div class="page-title">
+  <h1>About <span class="accent">NanoTor Lab</span></h1>
+  <p>A complete cybersecurity toolkit and training platform — {{ tool_count }} working tools + a dedicated learning academy for students. Built with Python, Django, and a lot of coffee.</p>
+</div>
+
+<div class="hero" style="margin-bottom:0">
+  <h1 style="font-size:22px">What is <span class="accent">NanoTor Lab</span>?</h1>
+  <p>It's two things in one: a professional-grade collection of <b style="color:var(--text)">fully-working security tools</b> that run locally on your machine, and a <b style="color:var(--text)">complete learning platform</b> that teaches you how those very tools work and how real attackers operate — legally and ethically.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{% url 'tools_page' %}">Explore Tools</a>
+    <a class="btn btn-ghost" href="{% url 'learn_page' %}">Start Learning</a>
+  </div>
+</div>
+
+<div class="feature-row">
+  <div class="card">
+    <span class="f-icon">🛠️</span>
+    <h4>30+ Working Tools</h4>
+    <p>Passwords, hashing, classical & modern crypto, network scanning, DNS recon, WHOIS, subdomain enumeration, HTTP/SSL analysis, a passive web vulnerability scanner, and OSINT — every one functional and self-contained.</p>
+  </div>
+  <div class="card">
+    <span class="f-icon">🎓</span>
+    <h4>Cyber Academy for Students</h4>
+    <p>A structured curriculum: networking, cryptography, web security, OSINT, ethical hacking and career roadmaps. Every lesson ends with a quiz, and progress is tracked automatically in your browser.</p>
+  </div>
+  <div class="card">
+    <span class="f-icon">🏁</span>
+    <h4>CTF Challenges</h4>
+    <p>Six hands-on capture-the-flag challenges you solve using the suite's own tools — from decoding base64 to cracking real hashes and inspecting page source. Instant verification, scoring, and progress.</p>
+  </div>
+  <div class="card">
+    <span class="f-icon">🔒</span>
+    <h4>Privacy-First by Design</h4>
+    <p>All crypto and password logic runs 100% locally. The breach checker uses HIBP's k-anonymity API so your full password never leaves your machine. Network tools only touch targets you specify.</p>
+  </div>
+</div>
+
+<div class="legal-note">
+  <b>⚠️ LEGAL &amp; ETHICAL USE ONLY.</b> The tools in this suite are for education, defensive security, and <b>authorized</b> penetration testing. Scanning, probing, or testing any system without explicit written permission is illegal in most jurisdictions. By using NanoTor Lab you agree to use it responsibly, ethically, and lawfully.
+  <div style="margin-top:10px">
+    <a class="btn btn-ghost btn-sm" href="{% url 'terms_page' %}">📜 Terms &amp; Conditions</a>
+    <a class="btn btn-ghost btn-sm" href="{% url 'privacy_page' %}">🔒 Privacy Policy</a>
+  </div>
+</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <h3 style="font-weight:800;margin-bottom:12px">⚙️ Tech Stack</h3>
+    <table class="data-table">
+      <tr><td>Backend</td><td>Python 3 + Django</td></tr>
+      <tr><td>Frontend</td><td>HTML5 / CSS3 / Vanilla JS</td></tr>
+      <tr><td>Crypto</td><td>cryptography (AES-256-GCM, PBKDF2)</td></tr>
+      <tr><td>Hashing</td><td>hashlib, bcrypt</td></tr>
+      <tr><td>Networking</td><td>sockets, dnspython, requests</td></tr>
+      <tr><td>OSINT</td><td>Pillow (EXIF), public APIs</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3 style="font-weight:800;margin-bottom:12px">🗺️ Roadmap</h3>
+    <div class="t-kv"><span class="k">[ ] CLI edition</span><span class="v">terminal version of every tool</span></div>
+    <div class="t-kv"><span class="k">[ ] Report export</span><span class="v">PDF/HTML scan reports</span></div>
+    <div class="t-kv"><span class="k">[ ] More CTFs</span><span class="v">stego, SQLi labs, XSS labs</span></div>
+    <div class="t-kv"><span class="k">[ ] Multi-language</span><span class="v">Hindi + English UI</span></div>
+    <div class="t-kv"><span class="k">[x] Accounts &amp; admin</span><span class="v">Django auth + built-in admin</span></div>
+  </div>
+</div>
+
+{% endblock %}

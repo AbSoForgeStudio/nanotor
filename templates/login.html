@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Login - NanoTor Lab{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="card auth-card">
+    <div class="auth-head">
+      <img src="{% static 'img/logo.svg' %}" width="52" alt="NanoTor Lab">
+      <h1 style="font-weight:800;font-size:22px">Welcome back</h1>
+      <p style="color:var(--text-dim);margin:4px 0 0">Sign in to your <b style="color:var(--cyan)">NanoTor Lab</b> account</p>
+    </div>
+
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" autocomplete="off">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input class="form-input" type="text" id="username" name="username" required
+               placeholder="e.g. admin" autofocus>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input class="form-input" type="password" id="password" name="password" required
+               placeholder="••••••••">
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Sign In</button>
+    </form>
+
+    <p class="auth-alt">Don't have an account? <a href="{% url 'register' %}">Create one</a></p>
+    <p class="auth-note">Default admin: <code>admin</code> / <code>admin</code> — change it after first login!</p>
+  </div>
+</div>
+{% endblock %}

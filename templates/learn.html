@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Cyber Academy - NanoTor Lab{% endblock %}
+{% block content %}
+
+<div class="page-title">
+  <h1>Cyber <span class="accent">Academy</span></h1>
+  <p>Your structured path into cybersecurity — built for students, by practitioners. Complete lessons, pass quizzes, and track your progress. Then apply everything on the CTF challenges.</p>
+</div>
+
+<div class="terminal" style="margin-bottom:26px">
+  <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">learning path</span></div>
+  <div class="term-body">
+    <div class="t-kv"><span class="k">[>] Foundations</span><span class="v">Intro → Networking → Crypto</span></div>
+    <div class="t-kv"><span class="k">[>] Specialize</span><span class="v">Web Security → OSINT → Pentesting</span></div>
+    <div class="t-kv"><span class="k">[>] Career</span><span class="v">Hardening &amp; Job Roadmap</span></div>
+  </div>
+</div>
+
+<div class="grid grid-2">
+  {% for m in modules %}
+  <a href="{% url 'module_page' module_id=m.id %}" class="card module-card" style="text-decoration:none">
+    <span class="mc-icon">{{ m.icon }}</span>
+    <h3>{{ m.title }}</h3>
+    <p>{{ m.description }}</p>
+    <div style="margin-top:6px">
+      <div class="progress-bar"><div class="progress-fill" data-lesson-module="{{ m.id }}"
+        data-lessons="{% for l in m.lessons %}{{ l.id }}{% if not forloop.last %},{% endif %}{% endfor %}"
+        style="width:0%"></div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--text-faint)">
+        <span>{{ m.lessons|length }} lessons</span>
+        <span style="color:var(--cyan)">Enter module →</span>
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+
+{% endblock %}

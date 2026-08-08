@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load dicttools %}
+{% block title %}Security Tools - NanoTor Lab{% endblock %}
+{% block content %}
+
+<div class="page-title">
+  <h1>Security <span class="accent">Tools</span></h1>
+  <p>{{ tools|length }} fully-working tools across {{ categories|length }} categories. All run locally — only network tools make outbound requests, and only to targets you specify. Authorized use only.</p>
+</div>
+
+<div class="filter-chips">
+  <button class="chip active" data-filter="all">⚡ All Tools</button>
+  {% for cid, cat in categories.items %}
+  <button class="chip" data-filter="{{ cid }}">{{ cat.icon }} {{ cat.name }}</button>
+  {% endfor %}
+</div>
+
+{% for cid, cat in categories.items %}
+{% with group=tools_by_category|get_item:cid %}
+<section class="category-section" data-category="{{ cid }}">
+  <h2>{{ cat.icon }} {{ cat.name }} <span class="count">{{ group|length }}</span></h2>
+  <p>{{ cat.desc }}</p>
+  <div class="grid grid-3">
+    {% for t in group %}
+    <a href="{% url 'tool_page' tool_id=t.id %}" class="card tool-card"
+       data-search="{{ t.name }} {{ t.desc }} {{ t.id }} {{ cat.name }}" style="text-decoration:none">
+      <span class="tc-icon">{{ t.icon }}</span>
+      <span class="tc-name">{{ t.name }}</span>
+      <span class="tc-desc">{{ t.desc }}</span>
+      <span class="tc-go">Open tool →</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endwith %}
+{% endfor %}
+
+<div class="card no-results" id="search-empty" style="display:none">
+  🔎 No tools match your search. Try "hash", "port", "cipher" or "password".
+</div>
+
+{% endblock %}

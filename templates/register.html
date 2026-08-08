@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Register - NanoTor Lab{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="card auth-card">
+    <div class="auth-head">
+      <img src="{% static 'img/logo.svg' %}" width="52" alt="NanoTor Lab">
+      <h1 style="font-weight:800;font-size:22px">Create account</h1>
+      <p style="color:var(--text-dim);margin:4px 0 0">Join <b style="color:var(--cyan)">NanoTor Lab</b> — accounts are stored locally on this machine</p>
+    </div>
+
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" autocomplete="off">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input class="form-input" type="text" id="username" name="username" required
+               placeholder="3-24 characters, letters / numbers / _ -" autofocus>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input class="form-input" type="password" id="password" name="password" required
+               placeholder="At least 6 characters">
+      </div>
+      <div class="form-group">
+        <label for="confirm">Confirm password</label>
+        <input class="form-input" type="password" id="confirm" name="confirm" required
+               placeholder="Repeat your password">
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Create Account</button>
+    </form>
+
+    <p class="auth-alt">Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+  </div>
+</div>
+{% endblock %}

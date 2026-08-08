@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Terms & Conditions - NanoTor Lab{% endblock %}
+{% block content %}
+
+<div class="page-title">
+  <h1>Terms & <span class="accent">Conditions</span></h1>
+  <p>Effective date: <span data-year></span>. Please read these terms carefully before using NanoTor Lab.</p>
+</div>
+
+<div class="lesson-article" style="max-width:820px">
+  <div class="card" style="padding:30px">
+    <div class="lesson-section">
+      <h2>1. Acceptance of Terms</h2>
+      <p>By accessing or using NanoTor Lab (the "Software"), you agree to be bound by these Terms &amp; Conditions. If you do not agree with any part of these terms, you must not use the Software.</p>
+    </div>
+
+    <div class="lesson-section">
+      <h2>2. Educational &amp; Defensive Purpose</h2>
+      <p>The Software is provided <b>exclusively for educational, research, defensive security, and authorized penetration testing purposes</b>. The tools included are intended to help students, security professionals, and researchers understand cybersecurity concepts and secure their own systems.</p>
+    </div>
+
+    <div class="lesson-section">
+      <h2>3. Authorized Use Only</h2>
+      <p>The Software includes network scanning, reconnaissance, and analysis tools. You agree to use these tools <b>only</b> against:</p>
+      <ul style="padding-left:20px;color:var(--text-dim);font-size:14.5px">
+        <li>Systems you own;</li>
+        <li>Systems you have <b>explicit written authorization</b> to test; or</li>
+        <li>Lab environments and legally sanctioned training platforms (e.g., HackTheBox, TryHackMe).</li>
+      </ul>
+      <p>Unauthorized scanning, probing, or testing of any system is <b>illegal in most jurisdictions</b> (including computer fraud and abuse laws). You are solely responsible for how you use the Software and for complying with all applicable laws and regulations.</p>
+    </div>
+
+    <div class="lesson-section">
+      <h2>4. No Warranty</h2>
+      <p>The Software is provided <b>"AS IS"</b> and <b>"AS AVAILABLE"</b>, without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and non-infringement. The authors make no guarantees regarding the accuracy, completeness, availability, or reliability of tool outputs.</p>
+    </div>
+
+    <div class="lesson-section">
+      <h2>5. Limitation of Liability</h2>
+      <p>To the maximum extent permitted by law, the authors and contributors shall <b>not be liable</b> for any direct, indirect, incidental, special, consequential, or punitive damages, or any loss of profits, data, or business opportunity, arising out of or related to the use, inability to use, or misuse of the Software — including damages resulting from unauthorized or unlawful activity performed with it.</p>
+    </div>
+
+    <div class="lesson-section">
+      <h2>6. No Data Retention</h2>
+      <p>NanoTor Lab runs on your own machine. Only authenticated users can log in, and only their login activity is recorded locally. All crypto, hashing, and password operations run locally on your machine. See the <a href="{% url 'privacy_page' %}">Privacy Policy</a> for details on external services used.</p>
+    </div>
+
+    <div class="lesson-section">
+      <h2>7. Intellectual Property</h2>
+      <p>The Software, including its source code, design, and documentation, is licensed under the <b>MIT License</b>. You may use, copy, modify, and distribute it in accordance with that license. All third-party libraries retain their respective licenses.</p>
+    </div>
+
+    <div class="lesson-section">
+      <h2>8. Indemnification</h2>
+      <p>You agree to <b>indemnify and hold harmless</b> the authors and contributors from and against any claims, damages, obligations, losses, liabilities, costs, or expenses arising from your use of the Software, your violation of these Terms, or your violation of any law or regulation.</p>
+    </div>
+
+    <div class="lesson-section">
+      <h2>9. Termination</h2>
+      <p>We may terminate or suspend your access to the Software immediately, without notice, if you violate any provision of these Terms. Upon termination, the terms that by their nature should survive (Sections 4, 5, 6, 8) shall remain in effect.</p>
+    </div>
+
+    <div class="lesson-section">
+      <h2>10. Changes to These Terms</h2>
+      <p>We may revise these Terms from time to time. The most current version will always be available at this page. Continued use of the Software after changes are posted constitutes acceptance of the revised Terms.</p>
+    </div>
+
+    <div class="lesson-section">
+      <h2>11. Governing Law</h2>
+      <p>These Terms shall be governed by and construed in accordance with the laws of your local jurisdiction, without regard to its conflict of law provisions.</p>
+    </div>
+
+    <div class="lesson-section">
+      <h2>12. Contact</h2>
+      <p>For questions about these Terms, please open an issue on the project's GitHub repository.</p>
+    </div>
+  </div>
+
+  <div class="legal-note" style="margin-top:18px">
+    <b>🚨 Reminder:</b> Using any tool in this suite against a system without permission is a criminal offense in most countries. The authors are not responsible for misuse. Stay legal, stay ethical.
+  </div>
+</div>
+
+{% endblock %}

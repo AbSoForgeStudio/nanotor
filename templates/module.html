@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ module.title }} - Cyber Academy{% endblock %}
+{% block content %}
+
+<div class="page-title">
+  <h1>{{ module.icon }} {{ module.title }}</h1>
+  <p>{{ module.description }}</p>
+  <p style="margin-top:6px;font-size:13px"><a href="{% url 'learn_page' %}">← Back to Academy</a></p>
+</div>
+
+<div class="card" style="max-width:780px">
+  <h3 style="font-size:16px;font-weight:800;margin-bottom:4px">Lessons in this module</h3>
+  <p style="color:var(--text-dim);font-size:13px;margin-bottom:6px">Complete a lesson (score 60%+ on the quiz) to mark it done.</p>
+  <div class="lesson-list">
+    {% for l in module.lessons %}
+    <a href="{% url 'lesson_page' module_id=module.id lesson_id=l.id %}" class="lesson-row" style="text-decoration:none">
+      <span class="lr-num">{{ forloop.counter }}</span>
+      <div>
+        <h4>{{ l.title }}</h4>
+        <p>{{ l.summary }}</p>
+      </div>
+      <span class="lr-status" data-lesson-check="{{ l.id }}">▸</span>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    try {
+      var progress = JSON.parse(localStorage.getItem("cs_progress") || "{}");
+      document.querySelectorAll("[data-lesson-check]").forEach(function (el) {
+        if (progress[el.dataset.lessonCheck]) {
+          el.textContent = "✅";
+          el.closest(".lesson-row").classList.add("done");
+        }
+      });
+    } catch (e) {}
+  });
+</script>
+{% endblock %}

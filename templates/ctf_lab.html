@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NanoTor Admin Portal</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏢</text></svg>">
+  <style>
+    body { font-family: -apple-system, Segoe UI, Arial, sans-serif; background: #0b1220; color: #c8d6e5; margin: 0; display: grid; place-items: center; min-height: 100vh; }
+    .portal { background: #121d33; border: 1px solid #243b57; border-radius: 14px; padding: 44px 40px; width: 380px; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    p.sub { color: #6b83a3; font-size: 13px; margin: 0 0 24px; }
+    label { font-size: 12px; color: #8fa5c4; display: block; margin: 14px 0 6px; }
+    input { width: 100%; padding: 11px 12px; border: 1px solid #2a4463; background: #0d1626; color: #d6e4f5; border-radius: 8px; box-sizing: border-box; font-size: 14px; }
+    button { width: 100%; margin-top: 20px; padding: 11px; border: none; border-radius: 8px; background: #1f6feb; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #2b7af2; }
+    .bar { text-align: center; font-size: 11px; color: #5a7393; margin-top: 18px; letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+  <div class="portal">
+    <h1>🏢 NanoTor Admin Portal</h1>
+    <p class="sub">Restricted area — authorized personnel only</p>
+    <!-- flag{viewsource} -->
+    <label for="u">Username</label>
+    <input id="u" type="text" placeholder="admin" autocomplete="off">
+    <label for="p">Password</label>
+    <input id="p" type="password" placeholder="••••••••">
+    <button onclick="alert('Access denied. Nice try, agent.')">Sign In</button>
+    <div class="bar">CTF LAB · NanoTor Suite · v1.0</div>
+  </div>
+</body>
+</html>

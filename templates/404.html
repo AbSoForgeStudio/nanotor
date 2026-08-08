@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}404 - Not Found{% endblock %}
+{% block content %}
+<div class="not-found">
+  <div class="code">404</div>
+  <h1 style="font-weight:800;font-size:24px">Page Not Found</h1>
+  <p>The route you requested doesn't exist — maybe it was taken down by a DDoS, or you typo'd it.</p>
+  <a class="btn btn-primary" href="{% url 'index' %}">← Back to Dashboard</a>
+</div>
+{% endblock %}

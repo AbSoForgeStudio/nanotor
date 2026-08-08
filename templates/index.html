@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}NanoTor Lab - Cybersecurity Tools & Training{% endblock %}
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+  <span class="hero-tag">// AUTHORIZED USE ONLY</span>
+  <h1>Your All-in-One <span class="accent">Cybersecurity</span><br><span class="accent2">Toolkit &amp; Training</span> Platform</h1>
+  <p>30+ fully-working security tools — password security, cryptography, network recon, web security, and OSINT — plus a complete learning academy with lessons, quizzes, glossary and Capture-The-Flag challenges for aspiring security professionals.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{% url 'tools_page' %}">🛠️ Launch Tools</a>
+    <a class="btn btn-ghost" href="{% url 'learn_page' %}">🎓 Start Learning</a>
+    <a class="btn btn-ghost" href="{% url 'ctf_page' %}">🏁 Try CTF</a>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="grid grid-4">
+  <div class="card stat-card">
+    <div class="stat-icon">🛠️</div>
+    <div><div class="stat-value" data-count="{{ tool_count }}">0</div><div class="stat-label">Working Tools</div></div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-icon">🎓</div>
+    <div><div class="stat-value" data-count="{{ module_count }}">0</div><div class="stat-label">Learning Modules</div></div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-icon">🏁</div>
+    <div><div class="stat-value" data-count="{{ challenge_count }}">0</div><div class="stat-label">CTF Challenges</div></div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-icon">📖</div>
+    <div><div class="stat-value" data-count="60">0</div><div class="stat-label">Glossary Terms</div></div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section style="margin-top:34px">
+  <div class="page-title">
+    <h1>Tool <span class="accent">Categories</span></h1>
+    <p>Six categories, every tool fully functional and ready to run locally.</p>
+  </div>
+  <div class="grid grid-3">
+    {% for cat in category_list %}
+    <a href="{% url 'tools_page' %}" class="card tool-card" style="text-decoration:none">
+      <span class="tc-icon">{{ cat.icon }}</span>
+      <span class="tc-name">{{ cat.name }}</span>
+      <span class="tc-desc">{{ cat.desc }}</span>
+      <span class="tc-cat">{{ cat.id }} &middot; {{ cat.count }} tools</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Featured tools -->
+<section style="margin-top:34px">
+  <div class="page-title">
+    <h1>Popular <span class="accent">Tools</span></h1>
+    <p>Hand-picked tools our users use most. Every one runs entirely on your machine.</p>
+  </div>
+  <div class="grid grid-3">
+    {% for t in featured_tools %}
+    <a href="{% url 'tool_page' tool_id=t.id %}" class="card tool-card" style="text-decoration:none">
+      <span class="tc-icon">{{ t.icon }}</span>
+      <span class="tc-name">{{ t.name }}</span>
+      <span class="tc-desc">{{ t.desc }}</span>
+      <span class="tc-go">Open tool →</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Learning CTA -->
+<section class="card-glass" style="margin-top:34px">
+  <div class="grid" style="grid-template-columns:1.6fr 1fr; gap:22px; align-items:center">
+    <div>
+      <h2 style="font-size:22px;font-weight:800;margin-bottom:8px">🎓 Cyber Academy — built for <span class="accent">students</span></h2>
+      <p style="color:var(--text-dim);font-size:14.5px">
+        A dedicated learning platform inside the suite: structured modules on networking, cryptography, web security, OSINT and ethical hacking — each with real lessons, quizzes, and progress tracking. Then prove your skills on the CTF challenges using the suite's own tools.
+      </p>
+      <div style="margin-top:14px">
+        <a class="btn btn-primary btn-sm" href="{% url 'learn_page' %}">Browse Curriculum</a>
+        <a class="btn btn-ghost btn-sm" href="{% url 'glossary_page' %}">Study Glossary</a>
+      </div>
+    </div>
+    <div class="terminal">
+      <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">student@nanotor:~</span></div>
+      <div class="term-body">
+        <div class="t-msg ok">Welcome, future Security Engineer!</div>
+        <div class="t-kv"><span class="k">[+] Learn</span><span class="v">{{ module_count }} modules · 12 lessons</span></div>
+        <div class="t-kv"><span class="k">[+] Practice</span><span class="v">{{ challenge_count }} CTF challenges</span></div>
+        <div class="t-kv"><span class="k">[+] Tools</span><span class="v">{{ tool_count }} to master</span></div>
+        <div class="term-prompt">your_journey:~$ _</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

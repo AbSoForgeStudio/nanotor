@@ -1,0 +1,281 @@
+{
+  "modules": [
+    {
+      "id": "intro",
+      "title": "Introduction to Cybersecurity",
+      "icon": "🛡️",
+      "description": "Foundations of cybersecurity - what it is, the threat landscape, and how security works.",
+      "lessons": [
+        {
+          "id": "what-is-cybersecurity",
+          "title": "What is Cybersecurity?",
+          "summary": "Understand the discipline of protecting systems, networks, and data.",
+          "sections": [
+            {"heading": "The Big Picture", "body": "Cybersecurity is the practice of protecting computers, networks, programs, and data from attack, damage, or unauthorized access. As the digital world expands, so does the attack surface - every device, every app, every API is a potential target."},
+            {"heading": "The CIA Triad", "body": "The three pillars of security:<br>• <b>Confidentiality</b> - only authorized people can read the data (encryption, access control).<br>• <b>Integrity</b> - data cannot be altered by unauthorized parties (hashing, signing).<br>• <b>Availability</b> - systems and data are available when needed (backups, DDoS protection).<br>Every security decision traces back to balancing these three."},
+            {"heading": "Threat Actors", "body": "Who attacks and why?<br>• <b>Black hats</b> - malicious hackers for profit.<br>• <b>White hats</b> - ethical hackers who find bugs legally.<br>• <b>Grey hats</b> - between the two.<br>• <b>Script kiddies</b> - use ready-made tools without skill.<br>• <b>Nation-states (APTs)</b> - government-sponsored espionage.<br>• <b>Insiders</b> - employees with internal access."},
+            {"heading": "Why It Matters", "body": "The average data breach costs millions. Ransomware alone is projected to cost trillions annually. Careers in security are among the highest-demand roles in tech - and this platform is your starting point."}
+          ],
+          "key_points": ["Security balances Confidentiality, Integrity, and Availability.", "Threat actors range from script kiddies to nation-states.", "Every system has an attack surface that must be reduced."],
+          "quiz": [
+            {"q": "Which pillar of the CIA triad ensures data is not altered without authorization?", "options": ["Confidentiality", "Integrity", "Availability", "Authenticity"], "answer": 1},
+            {"q": "An ethical hacker who finds bugs legally is called a...", "options": ["Black hat", "Script kiddie", "White hat", "Botnet"], "answer": 2},
+            {"q": "Which control protects CONFIDENTIALITY?", "options": ["Encryption", "Hashing", "Backups", "Firewalls"], "answer": 0}
+          ]
+        },
+        {
+          "id": "threat-landscape",
+          "title": "The Threat Landscape",
+          "summary": "Explore modern attack vectors and why humans are the weakest link.",
+          "sections": [
+            {"heading": "Modern Attack Vectors", "body": "Attackers break in through: phishing emails, unpatched software, weak passwords, exposed APIs, insecure Wi-Fi, removable media, and social engineering. The most common root cause of breaches remains <b>human error</b>."},
+            {"heading": "Social Engineering", "body": "People are the weakest link. Social engineering uses psychology - urgency, authority, fear, greed - to bypass technical controls. Examples: fake IT support calls, CEO fraud (BEC), tailgating into offices, and pretexting."},
+            {"heading": "The Kill Chain", "body": "Cyber Kill Chain (Lockheed Martin): Reconnaissance -> Weaponization -> Delivery -> Exploitation -> Installation -> Command & Control -> Actions on Objectives. Defenders try to break this chain at every step."},
+            {"heading": "Defense in Depth", "body": "Never rely on one control. Layer them: firewalls + endpoint protection + MFA + encryption + awareness training + monitoring. If one layer fails, the next catches it."}
+          ],
+          "key_points": ["Human error is the #1 breach cause.", "Phishing is the most common entry vector.", "Defense in depth layers multiple controls.", "Understand the kill chain to know when to detect and block."],
+          "quiz": [
+            {"q": "What is the most common root cause of data breaches?", "options": ["Quantum computers", "Human error", "Solar flares", "DNS"], "answer": 1},
+            {"q": "Which phase comes FIRST in the Cyber Kill Chain?", "options": ["Exploitation", "Delivery", "Reconnaissance", "Installation"], "answer": 2},
+            {"q": "Layering multiple security controls is called...", "options": ["Defense in depth", "Spoofing", "Zero trust", "Patch management"], "answer": 0}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "networking",
+      "title": "Networking Fundamentals",
+      "icon": "🌐",
+      "description": "Understand IPs, ports, DNS, and protocols - the language of security.",
+      "lessons": [
+        {
+          "id": "ip-ports-protocols",
+          "title": "IP Addresses, Ports & Protocols",
+          "summary": "The addressing and service model of the internet.",
+          "sections": [
+            {"heading": "IP Addresses", "body": "IPv4 (e.g., 192.168.1.1) has ~4.3 billion addresses; IPv6 (e.g., 2001:db8::1) solves exhaustion. Your <b>public IP</b> identifies you on the internet; <b>private IPs</b> (10.x, 172.16-31.x, 192.168.x) are used inside LANs behind NAT."},
+            {"heading": "Ports", "body": "A port is a numbered door to a service on a host (0-65535). Well-known ports: 21 FTP, 22 SSH, 25 SMTP, 53 DNS, 80 HTTP, 110 POP3, 143 IMAP, 443 HTTPS, 445 SMB, 3306 MySQL, 3389 RDP, 8080 HTTP-alt. Port scanning finds which doors are open - your first recon step."},
+            {"heading": "TCP vs UDP", "body": "<b>TCP</b> is connection-oriented: three-way handshake (SYN, SYN-ACK, ACK) with guaranteed delivery. <b>UDP</b> is connectionless, faster, no guarantees (DNS, video, games). TCP flags matter in security: SYN scans, FIN scans, etc."},
+            {"heading": "The OSI Model", "body": "7 layers: Physical, Data Link, Network, Transport, Session, Presentation, Application. Security tools operate at different layers - a firewall at Layers 3-4, WAF at Layer 7, IDS at 3-7."}
+          ],
+          "key_points": ["Ports map to services (443=HTTPS, 22=SSH).", "TCP is reliable; UDP is fast.", "Public vs private IPs matter for exposure.", "Port scanning is the starting point of reconnaissance."],
+          "quiz": [
+            {"q": "Which port does HTTPS use?", "options": ["80", "443", "8080", "22"], "answer": 1},
+            {"q": "Which protocol guarantees delivery via handshakes?", "options": ["UDP", "ICMP", "TCP", "ARP"], "answer": 2},
+            {"q": "A service listening on port 22 most likely runs...", "options": ["HTTP", "SSH", "MySQL", "FTP"], "answer": 1}
+          ]
+        },
+        {
+          "id": "dns-and-lookup",
+          "title": "DNS & Network Reconnaissance",
+          "summary": "How DNS works and how attackers enumerate targets.",
+          "sections": [
+            {"heading": "How DNS Works", "body": "DNS converts example.com into an IP. Flow: your resolver -> root servers -> TLD server (.com) -> authoritative nameserver. Records: <b>A</b> (IPv4), <b>AAAA</b> (IPv6), <b>MX</b> (mail), <b>NS</b> (nameservers), <b>TXT</b> (verification & SPF/DKIM), <b>CNAME</b> (aliases), <b>SOA</b> (zone authority)."},
+            {"heading": "Subdomain Enumeration", "body": "Finding subdomains (admin.target.com, dev.target.com) expands the attack surface. Techniques: dictionary brute-force (try wordlist against DNS), certificate transparency logs (crt.sh), and search engines. Our Subdomain Finder tool does exactly this."},
+            {"heading": "WHOIS & IP Intelligence", "body": "WHOIS reveals domain registration info - registrar, dates, and (if not masked) the owner. IP geolocation shows where a server lives. OSINT starts with DNS + WHOIS + headers."},
+            {"heading": "Practical Lab", "body": "Try it now: use the DNS Lookup tool on example.com, run the Subdomain Finder, then IP Lookup on a result. Notice how much you learn from public records alone."}
+          ],
+          "key_points": ["DNS translates names to IPs via a hierarchy.", "Subdomain enumeration expands the attack surface.", "WHOIS + IP geo = cheap OSINT.", "Always practice only on domains you own or have permission for."],
+          "quiz": [
+            {"q": "Which DNS record maps a name to an IPv4 address?", "options": ["MX", "A", "CNAME", "NS"], "answer": 1},
+            {"q": "MX records control...", "options": ["Website hosting", "Email routing", "SSL certificates", "Load balancing"], "answer": 1},
+            {"q": "Which service lists certificate-issued domains for subdomain discovery?", "options": ["DNS TXT", "WHOIS", "Certificate Transparency (crt.sh)", "ARP tables"], "answer": 2}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crypto",
+      "title": "Cryptography",
+      "icon": "🔐",
+      "description": "Encryption, hashing, and the math that protects your data.",
+      "lessons": [
+        {
+          "id": "hashes-and-encryption",
+          "title": "Hashing vs Encryption",
+          "summary": "Two fundamental primitives and when to use each.",
+          "sections": [
+            {"heading": "Encryption", "body": "Encryption is <b>reversible</b> - ciphertext converts back to plaintext with a key. Use it for: data at rest (files, disks) and data in transit (TLS). Symmetric (AES) uses one key; asymmetric (RSA, ECC) uses key pairs."},
+            {"heading": "Hashing", "body": "Hashing is <b>one-way</b> - you cannot recover the input. Properties: deterministic, fixed length, avalanche effect (one bit changes everything), and collision resistance. Use it for: password storage, file integrity, and digital signatures."},
+            {"heading": "Password Storage Done Right", "body": "Never store plaintext or MD5! Use a <b>slow, salted</b> algorithm: bcrypt, Argon2, or scrypt. The salt defeats rainbow tables; slowness defeats brute-force. This is why the Hash Cracker lab takes seconds on weak hashes but ages on bcrypt."},
+            {"heading": "Common Attacks", "body": "On weak hashes: brute-force, dictionary, and rainbow tables. On encryption: key reuse, weak keys, padding oracle, and side-channel attacks. On TLS: downgrade attacks and cert impersonation."}
+          ],
+          "key_points": ["Encryption is reversible; hashing is not.", "Salt + slow hash = secure password storage.", "MD5/SHA-1 are broken for security - use SHA-256+.", "Hashing verifies integrity; encryption provides confidentiality."],
+          "quiz": [
+            {"q": "Which operation is IRREVERSIBLE?", "options": ["Encryption", "Hashing", "Base64 encoding", "Both A and B"], "answer": 1},
+            {"q": "What does 'salting' a password hash do?", "options": ["Makes it reversible", "Defeats rainbow tables", "Speeds up hashing", "Encrypts the hash"], "answer": 1},
+            {"q": "Which is a DELIBERATELY SLOW hashing algorithm for passwords?", "options": ["MD5", "bcrypt", "SHA-1", "CRC32"], "answer": 1}
+          ]
+        },
+        {
+          "id": "crypto-labs",
+          "title": "Crypto in Practice",
+          "summary": "Use the suite's crypto tools to see encryption in action.",
+          "sections": [
+            {"heading": "Classical Ciphers", "body": "<b>Caesar</b> shifts letters by N (weak, 25 possible keys - try our Caesar tool on a message). <b>Vigenère</b> uses a keyword to vary the shift - stronger, but crackable with frequency analysis. These teach the fundamentals before modern crypto."},
+            {"heading": "AES in Action", "body": "Use the AES tool: encrypt a secret with a password, then decrypt the combined blob. Notice the <b>salt</b> (random each time) and <b>nonce</b> - that's why identical messages produce different ciphertexts. That's probabilistic encryption at work."},
+            {"heading": "Hash Playground", "body": "Hash the same text with MD5, SHA-1, and SHA-256. Then hash with SHA-256 and change one character - watch the avalanche effect. Run our Hash Identifier on each output to see format detection."},
+            {"heading": "Morse & Encodings", "body": "Base64, Hex, and Binary aren't encryption (no key!) - they're encodings. Anyone can decode them. Remember: encoding ≠ security. Real secrecy requires a key."}
+          ],
+          "key_points": ["Caesar/Vigenère are educational, not secure.", "AES uses salt + nonce for randomness.", "Encodings (base64/hex) provide zero security.", "Practice each tool in the Crypto category."],
+          "quiz": [
+            {"q": "Why do two AES encryptions of the same text differ?", "options": ["Random salt & nonce", "The algorithm changed", "A bug", "The text is compressed"], "answer": 0},
+            {"q": "Is base64 encoding a form of encryption?", "options": ["Yes", "No - it has no key", "Only with a password", "Only for images"], "answer": 1},
+            {"q": "The Caesar cipher with 25 possible keys is broken by...", "options": ["Brute force", "Side-channel attack", "Social engineering", "Quantum computing"], "answer": 0}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "websec",
+      "title": "Web Application Security",
+      "icon": "🌍",
+      "description": "OWASP Top 10, how web attacks work, and how to defend.",
+      "lessons": [
+        {
+          "id": "owasp-top10",
+          "title": "OWASP Top 10",
+          "summary": "The most critical web application security risks.",
+          "sections": [
+            {"heading": "What is OWASP?", "body": "The Open Worldwide Application Security Project publishes the Top 10 - the most critical web app risks, updated regularly. Interviewers ask about it; every pentester knows it."},
+            {"heading": "The Top 10 (current)", "body": "1. Broken Access Control<br>2. Cryptographic Failures<br>3. Injection (SQLi, etc.)<br>4. Insecure Design<br>5. Security Misconfiguration<br>6. Vulnerable & Outdated Components<br>7. Identification & Auth Failures<br>8. Software & Data Integrity Failures<br>9. Security Logging & Monitoring Failures<br>10. Server-Side Request Forgery (SSRF)"},
+            {"heading": "Injection", "body": "SQLi: input like <code>' OR '1'='1</code> breaks queries. Impact: dump databases, bypass logins, delete data. Prevention: parameterized queries (never string-concat SQL). XSS is a form of injection too - scripts into HTML."},
+            {"heading": "Access Control & Misconfigs", "body": "Broken access control = user 'jane' can view admin pages (IDOR, privilege escalation). Misconfigurations = default creds, exposed /admin, verbose errors, missing headers. Run our Web Vulnerability Scanner against a test site to see these live."}
+          ],
+          "key_points": ["Injection attacks manipulate inputs (SQLi, XSS).", "Broken access control is the #1 risk.", "Misconfigurations are everywhere - check headers & paths.", "Use parameterized queries and least privilege."],
+          "quiz": [
+            {"q": "Which attack submits malicious SQL through inputs?", "options": ["XSS", "SQL Injection", "CSRF", "Phishing"], "answer": 1},
+            {"q": "What is the #1 web risk on the OWASP Top 10?", "options": ["SQL Injection", "Broken Access Control", "Ransomware", "DDoS"], "answer": 1},
+            {"q": "Which header mitigates clickjacking?", "options": ["X-Frame-Options", "Accept-Encoding", "Set-Cookie", "Host"], "answer": 0}
+          ]
+        },
+        {
+          "id": "web-defense",
+          "title": "Securing Web Applications",
+          "summary": "Practical defense: headers, cookies, and secure coding.",
+          "sections": [
+            {"heading": "Security Headers", "body": "<b>CSP</b> - controls what scripts run (kills XSS). <b>X-Frame-Options</b> - stops clickjacking. <b>HSTS</b> - forces HTTPS. <b>X-Content-Type-Options</b> - stops MIME sniffing. <b>Referrer-Policy</b> - limits info leak. Check any site with the HTTP Header Analyzer."},
+            {"heading": "Cookie Security", "body": "<b>Secure</b> flag - only sent over HTTPS. <b>HttpOnly</b> - JavaScript can't read it (defeats cookie-stealing XSS). <b>SameSite</b> - mitigates CSRF by limiting cross-site sends. These three flags are non-negotiable for session cookies."},
+            {"heading": "Authentication", "body": "Use strong password hashing (bcrypt/argon2), rate-limit logins, implement MFA, use session timeout, and never trust client-side role fields. OAuth/JWT pitfalls: don't trust the algorithm header, validate signatures and expiry."},
+            {"heading": "Input Validation", "body": "Validate, sanitize, and encode ALL user input. Server-side validation (never trust the client). Parameterized queries for SQL, output encoding for HTML/JS context, allowlists over denylists."}
+          ],
+          "key_points": ["CSP kills XSS; HttpOnly protects cookies.", "HSTS forces HTTPS everywhere.", "Always validate input server-side.", "Defense is layered: headers + cookies + auth + validation."],
+          "quiz": [
+            {"q": "Which cookie flag prevents JavaScript from reading it?", "options": ["Secure", "HttpOnly", "SameSite", "Max-Age"], "answer": 1},
+            {"q": "Which header stops MIME-sniffing attacks?", "options": ["CSP", "X-Content-Type-Options", "Referrer-Policy", "Origin"], "answer": 1},
+            {"q": "The best defense against SQL injection is...", "options": ["Input blacklist", "Parameterized queries", "Longer passwords", "HTTPS"], "answer": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osint",
+      "title": "OSINT & Reconnaissance",
+      "icon": "🔍",
+      "description": "Open-source intelligence - legally gathering public information.",
+      "lessons": [
+        {
+          "id": "osint-basics",
+          "title": "OSINT Essentials",
+          "summary": "Gather public intel from DNS, metadata, and search.",
+          "sections": [
+            {"heading": "What is OSINT?", "body": "OSINT is collecting and analyzing information from publicly available sources: websites, social media, DNS records, leaked-database aggregators, and metadata. It's 100% legal when you stay on public data."},
+            {"heading": "Key Sources", "body": "DNS (our tools), WHOIS registries, Certificate Transparency (crt.sh), search engines with advanced operators, social media, breached-data searches (HIBP), Google Dorks, Shodan, and GitHub code search. Most recon happens before a single packet is sent."},
+            {"heading": "Metadata Leaks", "body": "Photos carry EXIF data: camera model, GPS coordinates, date/time, and software. A 'casual' selfie can reveal your exact home location. Our Metadata Extractor tool demonstrates this - upload a photo and see what leaks."},
+            {"heading": "Ethics & Law", "body": "Gathering PUBLIC data is generally legal, but: never access private data, never bypass auth, respect terms of service, and never use OSINT to harass or stalk. On a pentest, OSINT is authorized against the target - and documentation is key."}
+          ],
+          "key_points": ["OSINT uses only public, legal sources.", "EXIF metadata can leak GPS + device info.", "Recon (passive) happens before any active scanning.", "Respect privacy laws and scope."],
+          "quiz": [
+            {"q": "Which of these is NOT public OSINT?", "options": ["WHOIS records", "DNS records", "Hacked private emails", "Certificate logs"], "answer": 2},
+            {"q": "EXIF metadata commonly reveals...", "options": ["Password hashes", "GPS coordinates", "Browsing history", "Wifi passwords"], "answer": 1},
+            {"q": "Where do attackers look for exposed subdomains?", "options": ["Certificate transparency logs", "Physical offices", "BGP routing", "CPU cache"], "answer": 0}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hacking",
+      "title": "Ethical Hacking & Pentesting",
+      "icon": "⚔️",
+      "description": "The pentest methodology - authorized attacks on purpose.",
+      "lessons": [
+        {
+          "id": "pentest-methodology",
+          "title": "The Pentest Lifecycle",
+          "summary": "From scoping to report - how professionals test.",
+          "sections": [
+            {"heading": "Legal First", "body": "A penetration test is 100% legal ONLY with written authorization (scope document / rules of engagement). Unauthorized scanning is a crime in most countries - even 'just checking'. Always get permission in writing first."},
+            {"heading": "The 5 Phases", "body": "1. <b>Reconnaissance</b> - passive (OSINT) then active (scanning).<br>2. <b>Scanning</b> - ports, services, vulnerabilities.<br>3. <b>Exploitation</b> - use vulnerabilities to gain access.<br>4. <b>Post-exploitation</b> - privilege escalation, lateral movement, persistence.<br>5. <b>Reporting</b> - document everything for the client."},
+            {"heading": "Recon & Scanning", "body": "Start passive (our OSINT/DNS tools), then scan: port scan the scope, fingerprint services, run the Web Vulnerability Scanner, check headers and SSL config. Map everything before touching an exploit."},
+            {"heading": "The Report", "body": "A pentest is only as good as its report: executive summary for management, technical findings with proof-of-concept, severity ratings (CVSS), and remediation steps. This is what clients actually pay for."}
+          ],
+          "key_points": ["Authorization in writing is non-negotiable.", "Follow the 5-phase lifecycle.", "Recon and scanning come before exploitation.", "The report is the deliverable."],
+          "quiz": [
+            {"q": "What makes a pentest LEGAL?", "options": ["Being curious", "Written authorization/scope", "Using Kali Linux", "Reporting after"], "answer": 1},
+            {"q": "Which phase comes BEFORE exploitation?", "options": ["Persistence", "Reporting", "Scanning & enumeration", "Data exfiltration"], "answer": 2},
+            {"q": "The main deliverable of a pentest is...", "options": ["Access", "The report", "New tools", "Trophies"], "answer": 1}
+          ]
+        },
+        {
+          "id": "hash-cracking-101",
+          "title": "Password Cracking 101",
+          "summary": "How password hashes are attacked and defended.",
+          "sections": [
+            {"heading": "The Attack", "body": "Attackers steal the password DATABASE (the hashes), not individual logins. Offline, they can try unlimited guesses: <b>dictionary attack</b> (wordlist), <b>brute force</b> (all combinations), <b>rainbow tables</b> (precomputed), or <b>rule-based</b> (password123 -> Password123!, Password123!)."},
+            {"heading": "Speed Matters", "body": "MD5/SHA-1 hash billions of guesses per second on GPUs. bcrypt/argon2 intentionally take ~100ms PER guess - millions of times slower. That's the whole point: slow hashing makes cracking infeasible."},
+            {"heading": "Wordlists & Rules", "body": "Classic wordlists: rockyou.txt, SecLists. Rules append/prepend: 1, !, @, 2026, etc. Our Hash Cracker lab demonstrates a dictionary attack against a weak hash - try it on the CTF challenge."},
+            {"heading": "Defense", "body": "Use Argon2/bcrypt with a strong salt, enforce long passphrases (length beats complexity), enable MFA, and monitor for leaked credentials with HIBP. Never reuse passwords across sites."}
+          ],
+          "key_points": ["Attackers crack hashes offline, unlimited guesses.", "Slow salted hashes (bcrypt/argon2) defeat cracking.", "Dictionary > brute force for real-world passwords.", "Length + uniqueness + MFA = strong defense."],
+          "quiz": [
+            {"q": "Why is bcrypt better than MD5 for passwords?", "options": ["It's shorter", "It's deliberately slow & salted", "It's reversible", "It's newer"], "answer": 1},
+            {"q": "A precomputed table of hash->password maps is a...", "options": ["Firewall", "Rainbow table", "Honeypot", "Rootkit"], "answer": 1},
+            {"q": "Which matters most for password strength?", "options": ["One symbol", "Length", "Uppercase only", "Birthday"], "answer": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "defense",
+      "title": "Security & Career Building",
+      "icon": "🚀",
+      "description": "Hardening, monitoring, and your roadmap to a security career.",
+      "lessons": [
+        {
+          "id": "hardening",
+          "title": "System Hardening & Monitoring",
+          "summary": "Practical steps to secure real systems.",
+          "sections": [
+            {"heading": "Hardening Checklist", "body": "Patch everything. Disable unneeded services & ports. Change default credentials. Firewall with allowlists. Encrypt disks & backups. Enforce MFA. Apply least privilege. Separate admin accounts. Harden SSH (key auth, no root)."},
+            {"heading": "Logging & Monitoring", "body": "You can't respond to what you don't see. Centralize logs (SIEM), monitor auth failures, network anomalies, and file integrity. Alert on the crown jewels. Logs are also your legal evidence."},
+            {"heading": "Backups & Recovery", "body": "3-2-1 rule: 3 copies, 2 media types, 1 offsite. Test restores regularly - a backup you can't restore is worthless. Ransomware targets backups, so keep them isolated and immutable."},
+            {"heading": "Incident Response", "body": "Preparation -> Detection -> Containment -> Eradication -> Recovery -> Lessons learned. Contain fast (isolate the host!), preserve evidence, and document everything."}
+          ],
+          "key_points": ["Patch, minimize, and use least privilege.", "Log everything, monitor the crown jewels.", "3-2-1 backup rule with tested restores.", "IR: detect fast, contain faster, document always."],
+          "quiz": [
+            {"q": "The 3-2-1 backup rule means...", "options": ["3 copies, 2 types, 1 offsite", "3 servers, 2 disks, 1 cloud", "3 passwords, 2 keys, 1 vault", "3 logs, 2 alerts, 1 tool"], "answer": 0},
+            {"q": "What should you do FIRST during a security incident?", "options": ["Delete logs", "Contain the spread", "Notify the press", "Reboot all servers"], "answer": 1},
+            {"q": "Enforcing minimal access per user is called...", "options": ["DDoS", "Least privilege", "Port forwarding", "Sniffing"], "answer": 1}
+          ]
+        },
+        {
+          "id": "career-roadmap",
+          "title": "Your Cybersecurity Career Roadmap",
+          "summary": "Skills, certifications, and landing your first job.",
+          "sections": [
+            {"heading": "Learn the Fundamentals", "body": "Networking (TCP/IP, DNS), Linux, Python, and basic cryptography - the same core we teach here. Build on the CTF challenges and labs in this platform. Practicing tools you built yourself is a huge interview talking point."},
+            {"heading": "Practice Platforms", "body": "HackTheBox, TryHackMe, picoCTF, OverTheWire, and OWASP Juice Shop (practice vulnerable apps). Always on your own machines / authorized environments."},
+            {"heading": "Certifications", "body": "Entry: Security+, CEH, eJPT. Intermediate: OSCP (the gold standard for pentesting), CySA+. Advanced: OSWE, OSEP, CISSP, OSCE3. Pair certs with real hands-on projects."},
+            {"heading": "Landing the Job", "body": "Build a GitHub portfolio of projects like this one. Document your CTF solves. Contribute to open-source security tools. Roles to target: SOC Analyst, Penetration Tester, Security Engineer, Threat Analyst, Incident Responder, GRC Analyst."}
+          ],
+          "key_points": ["Master networking, Linux, Python first.", "Practice on legal platforms (HTB, TryHackMe).", "Certs help, but projects & skills matter most.", "This project IS your portfolio starter."],
+          "quiz": [
+            {"q": "Which is a legal practice platform?", "options": ["Arbitrary .gov sites", "TryHackMe", "Your school's servers", "ISP routers"], "answer": 1},
+            {"q": "The OSCP certification is known for...", "options": ["Paperwork", "Hands-on pentesting", "Only theory", "Network diagrams"], "answer": 1},
+            {"q": "What helps most when applying to security roles?", "options": ["Certificates only", "Hands-on projects & skills", "A big monitor", "Fancy titles"], "answer": 1}
+          ]
+        }
+      ]
+    }
+  ]
+}

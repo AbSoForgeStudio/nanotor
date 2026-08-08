@@ -1,0 +1,70 @@
+{
+  "challenges": [
+    {
+      "id": "decode-the-flag",
+      "title": "Decode the Flag",
+      "category": "Cryptography",
+      "difficulty": "easy",
+      "points": 100,
+      "description": "NanoTor HQ intercepted this strange string from an attacker's clipboard. It looks like an encoding you know...",
+      "data": "ZmxhZ3tuYW5vdG9yMjAyNn0=",
+      "hint": "Try the Base64 Decode tool in the Crypto category. Remember: encoding is not encryption!",
+      "flag": "flag{nanotor2026}"
+    },
+    {
+      "id": "caesars-secret",
+      "title": "Caesar's Secret",
+      "category": "Cryptography",
+      "difficulty": "easy",
+      "points": 100,
+      "description": "Julius Caesar left a note, but every letter was shifted by a fixed number. Can you unshift the message?",
+      "data": "kqfl{hwduytlwfumd}",
+      "hint": "Use the Caesar Cipher tool. Try decrypt mode with shifts from 1 to 25 - one of them will spell a flag.",
+      "flag": "flag{cryptography}"
+    },
+    {
+      "id": "binary-brains",
+      "title": "Binary Brains",
+      "category": "Cryptography",
+      "difficulty": "easy",
+      "points": 100,
+      "description": "Robots only speak in 0s and 1s. Translate this binary stream into the flag.",
+      "data": "01100110 01101100 01100001 01100111 01111011 01100010 01101001 01101110 01100001 01110010 01111001 01101101 01100001 01110011 01110100 01100101 01110010 01111101",
+      "hint": "Use the Binary Decode tool. Every 8 bits is one ASCII character.",
+      "flag": "flag{binarymaster}"
+    },
+    {
+      "id": "hash-cracker",
+      "title": "Hash Cracker",
+      "category": "Password Security",
+      "difficulty": "medium",
+      "points": 200,
+      "description": "An attacker's stolen password hash was found: an MD5 hash. It's a common, weak password that's in every wordlist. Crack it!",
+      "data": "0d107d09f5bbe40cade3de5c71e9e9b7",
+      "hint": "Use the Hash Cracker tool with the built-in wordlist. The cracked value IS the flag. (It's an extremely common password - you've seen it in the password analyzer!)",
+      "flag": "flag{letmein}"
+    },
+    {
+      "id": "vigeneres-vault",
+      "title": "Vigenère's Vault",
+      "category": "Cryptography",
+      "difficulty": "medium",
+      "points": 200,
+      "description": "A medieval Vigenère cipher, encrypted with the keyword 'SHIELD'. Decrypt it to reveal the flag.",
+      "data": "xsik{nbtlzhpiwulic}",
+      "hint": "Use the Vigenère Cipher tool. Keyword: SHIELD. Choose the correct direction!",
+      "flag": "flag{cyberdefender}"
+    },
+    {
+      "id": "hidden-source",
+      "title": "Hidden Source",
+      "category": "Web Security",
+      "difficulty": "medium",
+      "points": 200,
+      "description": "The NanoTor admin portal has a secret message hidden in its page source. Developers love leaving comments... Visit the lab and inspect carefully.",
+      "data": "/ctf/lab/hidden-source",
+      "hint": "Open the lab link, then use your browser's View Source (right-click > View Page Source) and search for a comment.",
+      "flag": "flag{viewsource}"
+    }
+  ]
+}

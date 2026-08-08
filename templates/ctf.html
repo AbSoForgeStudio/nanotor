@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}CTF Challenges - NanoTor Lab{% endblock %}
+{% block content %}
+
+<div class="page-title">
+  <h1>Capture The <span class="accent">Flag</span></h1>
+  <p>Beginner-friendly CTF challenges. Solve them using the suite's own tools — they teach real skills used in professional pentesting. Flags follow the format <code>flag{...}</code>.</p>
+</div>
+
+<div class="ctf-score" id="ctf-score">🏆 Score: <b>0</b> pts</div>
+
+{{ challenges|json_script:"ctf-challenges" }}
+<div class="grid grid-2" id="ctf-app">
+  {% for c in challenges %}
+  <div class="card ctf-card" data-id="{{ c.id }}">
+    <span class="ctf-status">LOCKED</span>
+    <div>
+      <h3 style="font-size:16.5px;font-weight:800">🏁 {{ c.title }}</h3>
+      <span class="ctf-points">{{ c.points }} pts</span>
+    </div>
+    <div class="ctf-badges">
+      <span class="badge {{ c.difficulty }}">{{ c.difficulty }}</span>
+      <span class="badge cat">{{ c.category }}</span>
+    </div>
+    <p style="font-size:13px;color:var(--text-dim)">{{ c.description }}</p>
+    <span style="font-size:12.5px;color:var(--cyan);font-weight:600">Open challenge →</span>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="hint-box" style="margin-top:22px">
+  💡 <b>No cheating required</b> — every challenge can be solved with the tools in this suite.
+  New to this? Start with the easy cryptography ones.
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="ctf-modal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+      <div>
+        <h2 id="ctf-modal-title">Challenge</h2>
+        <div id="ctf-modal-meta" style="display:flex;gap:8px;margin-top:8px"></div>
+      </div>
+      <button class="copy-btn modal-close">✕ Close</button>
+    </div>
+    <div id="ctf-modal-body"></div>
+  </div>
+</div>
+
+{% endblock %}
