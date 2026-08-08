@@ -19,6 +19,7 @@ instance/
 *.db
 app.log
 media/
+staticfiles/
 
 # Uploads & generated artifacts
 static/uploads/

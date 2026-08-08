@@ -62,6 +62,24 @@ Then open **http://127.0.0.1:8000** in your browser. 🎉
 
 ---
 
+## ☁️ Deploy to Render (free, live in minutes)
+
+The repo ships with a **`render.yaml` Blueprint** — one-click production deployment with a free PostgreSQL database:
+
+1. Create an account at **[render.com](https://render.com)** (free tier).
+2. Click **New → Blueprint**.
+3. Connect your GitHub account and pick the `nanotor` repo.
+4. Render reads `render.yaml`, provisions the **free web service + free PostgreSQL**, and deploys automatically.
+
+What happens automatically:
+- `pip install` + `collectstatic` during build
+- `migrate` + `init_admin` (seeds `admin/admin` superuser) on every start
+- Static files served via **WhiteNoise**, HTTPS enforced, `DEBUG=False`, random `SECRET_KEY`
+
+**Right after first deploy:** log in at `https://<your-app>.onrender.com/admin/` and **change the default admin password**.
+
+---
+
 ## ⚙️ Django Admin Panel
 
 NanoTor Lab uses Django's powerful built-in admin at **http://127.0.0.1:8000/admin/**:
@@ -251,6 +269,16 @@ Contributions are welcome! Fork the repo, create a feature branch, and open a pu
 
 ---
 
+## 👨‍💻 Author
+
+**Abhay Soni** — Full Stack Developer & Cybersecurity Enthusiast · Founder of AbSoForge Studio
+
+- 🌐 Portfolio: [absoforgestudio.pythonanywhere.com](https://absoforgestudio.pythonanywhere.com/)
+- 🐙 GitHub: [github.com/AbSoForgeStudio](https://github.com/AbSoForgeStudio)
+- ▶️ YouTube: [@mrbhayCodeX](https://www.youtube.com/@mrbhayCodeX)
+
+---
+
 ## 📄 License
 
 Distributed under the **MIT License**. See [LICENSE](LICENSE).
@@ -258,6 +286,6 @@ Distributed under the **MIT License**. See [LICENSE](LICENSE).
 ---
 
 <div align="center">
-  Made with ❤️ for the cybersecurity community<br>
+  Made with ❤️ by <b>Abhay Soni (AbSoForge Studio)</b> for the cybersecurity community<br>
   <b>Practice legally. Learn deeply. Defend fearlessly.</b>
 </div>
